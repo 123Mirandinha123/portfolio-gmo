@@ -26,9 +26,9 @@ const projectsData = [
     video: "/videos/relatorio_vendas.mp4",
   },
   {
-    title: "Biblioteca Web",
+    title: "App de escalas",
     category: "Back-end",
-    tags: ["MySQl", "Brackets"],
+    tags: ["Ionic", "Firebase"],
     desc: "Biblioteca de livros web.",
   },
   {

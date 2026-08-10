@@ -105,8 +105,8 @@ export const AboutSection = () => {
 <div className="relative z-10 pt-10">
   {/* Mudamos de <button> para <a> para facilitar o download direto */}
   <a 
-    href="/Gabriel_Miranda_CV.pdf" // O nome do arquivo que você colocou na pasta public
-    download="Gabriel_Miranda_CV.pdf" // O nome que o arquivo terá ao ser baixado
+    href="/CV-GABRIEL_MIRANDA.pdf" // O nome do arquivo que você colocou na pasta public
+    download="CV-GABRIEL_MIRANDA.pdf" // O nome que o arquivo terá ao ser baixado
     className="
       inline-block
       px-10 py-4 
