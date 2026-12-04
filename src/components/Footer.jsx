@@ -7,7 +7,7 @@ export const Footer = () => {
     { icon: <Instagram size={24} />, href: "https://instagram.com/gmo.cl/", label: "Instagram" },
     { icon: <Linkedin size={24} />, href: "https://linkedin.com/in/gabriel-miranda-oliveira/", label: "LinkedIn" },
     { icon: <Github size={24} />, href: "https://github.com/123Mirandinha123", label: "GitHub" },
-    { icon: <Mail size={24} />, href: "https://mail.google.com/mail/?view=cm&fs=1&to=kaiserogal@gmail.com", label: "Email" },
+    { icon: <Mail size={24} />, href: "mailto:kaiserogal@gmail.com", label: "Email" },
   ];
 
   return (
@@ -25,8 +25,8 @@ export const Footer = () => {
               <motion.a
                 key={index}
                 href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 whileHover={{ y: -5 }}
                 // Efeito: Fundo fica todo vermelho no hover + Glow + Click
                 className="

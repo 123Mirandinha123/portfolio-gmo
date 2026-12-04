@@ -59,7 +59,8 @@ return (
           <motion.p
             className="mt-8 text-xl md:text-2xl text-gray-300 max-w-2xl leading-relaxed font-light"
           >
-            Sou desenvolvedor focado em <span className="text-red-500 font-medium">Full Stack e Mobile</span>,
+            Sou desenvolvedor focado em 
+            <span className="text-red-500 font-medium">Front-End Júnior e Mobile</span>,
             com experiência usando Ionic. Entre em contato<br></br>
             para saber mais!
           </motion.p>
