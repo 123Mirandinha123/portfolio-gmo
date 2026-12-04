@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Play } from "lucide-react";
+import { Play } from "lucide-react";
 
 const projectsData = [
   {
@@ -26,10 +26,11 @@ const projectsData = [
     video: "/videos/relatorio_vendas.mp4",
   },
   {
-    title: "App de escalas",
+    title: "IPR App",
     category: "Back-end",
     tags: ["Ionic", "Firebase"],
-    desc: "Biblioteca de livros web.",
+    desc: "App para organização de escalas e ministérios da igreja.",
+    video: "/videos/demo-IPR-app.mp4",
   },
   {
     title: "Portfolio Pessoal",
@@ -129,10 +130,6 @@ export const ProjectSection = () => {
                     <h3 className="text-2xl font-bold text-white group-hover:text-red-500 transition-colors">
                       {project.title}
                     </h3>
-                    <div className="flex gap-3">
-                      <Github size={20} className="text-gray-400 hover:text-white cursor-pointer transition-colors" />
-                      <ExternalLink size={20} className="text-gray-400 hover:text-white cursor-pointer transition-colors" />
-                    </div>
                   </div>
 
                   <p className="text-gray-400 text-sm mb-6 leading-relaxed">

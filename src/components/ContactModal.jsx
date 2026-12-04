@@ -7,33 +7,43 @@ export const ContactModal = ({ isOpen, onClose }) => {
 
   const form = useRef();
   const [toast, setToast] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const enviarEmail = (e) => {
     e.preventDefault();
+    if (isSending) return;
 
-    emailjs.sendForm(
-      "service_portfolio",
-      "template_portfolio",
-      form.current,
-      "vtjaTrjJXntlrRfNR"
-    )
-    .then(() => {
+    setIsSending(true);
+    setErrorMessage("");
 
-      form.current.reset();
+    const serviceId =
+      import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_portfolio";
+    const templateId =
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_portfolio";
+    const publicKey =
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "vtjaTrjJXntlrRfNR";
 
-      onClose(); // fecha modal
-
-      setToast(true);
-
-      setTimeout(() => {
-        setToast(false);
-      }, 4000);
-
-    })
-    .catch((error) => {
-      console.error(error);
-      alert("Erro ao enviar mensagem");
-    });
+    emailjs
+      .sendForm(serviceId, templateId, form.current, { publicKey })
+      .then(() => {
+        form.current.reset();
+        onClose(); // fecha modal
+        setToast(true);
+        setTimeout(() => {
+          setToast(false);
+        }, 4000);
+      })
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        setErrorMessage(
+          error?.text ||
+            "Erro ao enviar mensagem. Verifique a configuração do EmailJS."
+        );
+      })
+      .finally(() => {
+        setIsSending(false);
+      });
   };
 
   return (
@@ -77,6 +87,7 @@ export const ContactModal = ({ isOpen, onClose }) => {
                 <input 
                   type="text"
                   name="name"
+                  autoComplete="name"
                   placeholder="Seu Nome"
                   required
                   className="w-full bg-white/5 border border-white/10 p-4 rounded-2xl text-white outline-none focus:border-red-500"
@@ -85,6 +96,7 @@ export const ContactModal = ({ isOpen, onClose }) => {
                 <input 
                   type="email"
                   name="email"
+                  autoComplete="email"
                   placeholder="Seu E-mail"
                   required
                   className="w-full bg-white/5 border border-white/10 p-4 rounded-2xl text-white outline-none focus:border-red-500"
@@ -98,11 +110,18 @@ export const ContactModal = ({ isOpen, onClose }) => {
                   className="w-full bg-white/5 border border-white/10 p-4 rounded-2xl text-white outline-none focus:border-red-500 resize-none"
                 ></textarea>
 
+                {errorMessage && (
+                  <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3">
+                    {errorMessage}
+                  </p>
+                )}
+
                 <button 
                   type="submit"
-                  className="w-full py-4 bg-red-600 hover:bg-red-700 text-white font-bold rounded-2xl flex items-center justify-center gap-2"
+                  disabled={isSending}
+                  className="w-full py-4 bg-red-600 hover:bg-red-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold rounded-2xl flex items-center justify-center gap-2 transition-opacity"
                 >
-                  Enviar Mensagem <Send size={18} />
+                  {isSending ? "Enviando..." : "Enviar Mensagem"} <Send size={18} />
                 </button>
 
               </form>

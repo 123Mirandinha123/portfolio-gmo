@@ -4,6 +4,13 @@ import { Briefcase, Calendar, MapPin } from "lucide-react";
 
 const experiences = [
   {
+    company: "Ipr Ribeirão Pires",
+    role: "Midía",
+    period: "Jun 2021 - Presente",
+    location: "Ribeirão Pires, SP",
+    description: "Criação de vídeos criativos, edição e fotografia.",
+  },
+  {
     company: "Etec Rio Grande da Serra",
     role: "Desenvolvimento de Sistemas",
     period: "Jan 2023 - Dez 2025",
@@ -11,15 +18,8 @@ const experiences = [
     description: "Criação web, mobile e aprendizado com backend.",
   },
   {
-    company: "Ipr Ribeirão Pires",
-    role: "Midía",
-    period: "Jun 2021 - Presente",
-    location: "Ribeirão Pires, SP",
-    description: "Criação de vídeos criativos, edição e fotografia.",
-  },
-   {
     company: "Unisepe Educacional",
-    role: "Desenvolvimento de Sistemas",
+    role: "Análise e Desenvolvimento de Sistemas",
     period: "Fev 2026 - 2028",
     location: "EAD",
     description: "Criação web, mobile e aprendizado com backend.",
